@@ -1,0 +1,6 @@
+Read ANTIGRAVITY.md, docs/CHAT_EXPORT_CONTEXT.md, and inspect docs/ui_mockup.png.
+Follow the workspace rules in .agents/rules/ and run the /build-and-package workflow (scripts/build_and_package.ps1) to:
+1. Configure and compile PrGt Soundroom v3.0.0 Studio Apex Edition (Release x64) with the embedded custom icon (assets/prgt_soundroom.ico).
+2. Run the Catch2 test suite (PrGtSoundroomApexTests) and confirm all tests pass.
+3. Generate the Windows installer in dist\PrGtSoundroom-Setup-3.0.0.exe (or CPack NSIS/ZIP fallback).
+4. Launch build\Release\PrGtSoundroom.exe so I can verify the UI and audio engine, and report any build or runtime issues.
