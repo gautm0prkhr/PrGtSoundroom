@@ -37,7 +37,7 @@ Source: "..\build\Release\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversi
 Source: "..\assets\prgt_soundroom.ico"; DestDir: "{app}\assets"; Flags: ignoreversion
 Source: "..\assets\prgt_soundroom_512.png"; DestDir: "{app}\assets"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\ANTIGRAVITY.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LICENSE.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\assets\prgt_soundroom.ico"

@@ -9,6 +9,9 @@ option(PRGT_BUILD_UI "Build native Win32/DirectX 11 Dear ImGui DAW shell" ON)
 option(PRGT_BUILD_TESTS "Build automated Catch2 unit test suite" ON)
 
 include(FetchContent)
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
 
 # 1. Core Audio & MIDI Engine (WASAPI Exclusive/Shared + ASIO + WinMM MIDI + SMF + Edison + Audio Logger + Stem Splitter)
 add_library(prgt_engine STATIC
@@ -60,8 +63,9 @@ target_link_libraries(prgt_assistant PUBLIC prgt_engine prgt_sequencer prgt_mixe
 if(PRGT_BUILD_UI AND WIN32)
     FetchContent_Declare(
         imgui
-        GIT_REPOSITORY https://github.com/ocornut/imgui.git
-        GIT_TAG v1.91.6
+        # Dear ImGui v1.91.6
+        URL https://codeload.github.com/ocornut/imgui/tar.gz/993fa347495860ed44b83574254ef2a317d0c14f
+        URL_HASH SHA256=a543367a7b45959d7ea21eeac808e26d3b2264ebc6d59b5046135791e97f4ca9
     )
     FetchContent_MakeAvailable(imgui)
 
@@ -104,15 +108,16 @@ if(PRGT_BUILD_UI AND WIN32)
 
     install(TARGETS PrGtSoundroom RUNTIME DESTINATION bin)
     install(FILES assets/prgt_soundroom.ico assets/prgt_soundroom_512.png DESTINATION assets)
-    install(FILES README.md ANTIGRAVITY.md ANTIGRAVITY_BUILD.md DESTINATION .)
+    install(FILES README.md LICENSE.md DESTINATION .)
 endif()
 
 # 7. Automated Catch2 Unit Tests
 if(PRGT_BUILD_TESTS)
     FetchContent_Declare(
         Catch2
-        GIT_REPOSITORY https://github.com/catchorg/Catch2.git
-        GIT_TAG v3.7.1
+        # Catch2 v3.7.1
+        URL https://codeload.github.com/catchorg/Catch2/tar.gz/fa43b77429ba76c462b1898d6cd2f2d7a9416b14
+        URL_HASH SHA256=e7bbe2a99e111dfc9eb931f5e95b11b02f18f64c4f5b3aff6fdbd118fe440107
     )
     FetchContent_MakeAvailable(Catch2)
     enable_testing()
